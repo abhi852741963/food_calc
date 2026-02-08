@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Food Ingredient Calculator</title>
+</head>
+<body>
+
+    <h2>Food Ingredient Calculator</h2>
+
+    <p><b>Known Recipe</b></p>
+    Food amount:
+    <input type="number" id="knownFood" placeholder="e.g. 2">
+    <br><br>
+    Ingredient needed:
+    <input type="number" id="knownIngredient" placeholder="e.g. 4">
+    
+    <hr>
+
+    <p><b>Food You Want to Cook</b></p>
+    New food amount:
+    <input type="number" id="newFood" placeholder="e.g. 5">
+
+    <br><br>
+
+    <button onclick="calculate()">Calculate Ingredient</button>
+
+    <h3 id="result"></h3>
+
+    <script>
+        function calculate() {
+            let food1 = Number(document.getElementById("knownFood").value);
+            let ing1 = Number(document.getElementById("knownIngredient").value);
+            let food2 = Number(document.getElementById("newFood").value);
+
+            let requiredIngredient = (ing1 / food1) * food2;
+
+            document.getElementById("result").innerText =
+                "Required Ingredient = " + requiredIngredient;
+        }
+    </script>
+
+</body>
+</html>
